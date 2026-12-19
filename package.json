@@ -1,0 +1,11 @@
+{
+  "name": "fiscure",
+  "version": "1.0.0",
+  "description": "Repairs damaged 48x48 ECC200 Data Matrix barcodes in the browser. No backend, no dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
