@@ -1,0 +1,57 @@
+name: Bump Service Worker Cache Version
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-service-worker-version
+  cancel-in-progress: false
+
+jobs:
+  bump-version:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Increment cache version
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "service_worker.js";
+            let content = fs.readFileSync(file, "utf8");
+
+            const match = content.match(/const CACHE_VERSION = (\d+);/);
+
+            if (!match) {
+              throw new Error("CACHE_VERSION not found");
+            }
+
+            const next = Number(match[1]) + 1;
+
+            content = content.replace(
+              /const CACHE_VERSION = \d+;/,
+              `const CACHE_VERSION = ${next};`
+            );
+
+            fs.writeFileSync(file, content);
+
+            console.log(`Cache version updated to ${next}`);
+          '
+
+      - name: Commit updated service worker
+        run: |
+          git add service_worker.js
+          git commit -m "chore: bump service worker cache version"
+          git push

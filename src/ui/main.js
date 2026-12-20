@@ -11,6 +11,7 @@ import { initialize_language, set_language, get_language, translate, on_language
 import { initialize_theme, toggle_theme } from "./theme.js";
 import { initialize_mode, set_mode, get_mode } from "./mode.js";
 import { create_node_chain } from "./node_chain.js";
+import { register_service_worker } from "./register_service_worker.js";
 
 const element = (identifier) => document.getElementById(identifier);
 const store = create_store(INITIAL_APP_STATE);
@@ -311,3 +312,4 @@ wire_processing();
 wire_mode();
 wire_chrome();
 render(store.get_state());
+register_service_worker();
