@@ -1,6 +1,6 @@
 /* Fiscure service worker: precaches the whole app so it works offline.
    Bump CACHE_VERSION on every deploy and keep PRECACHE_URLS in sync with the files. */
-const CACHE_VERSION = 2;
+const CACHE_VERSION = 3;
 const CACHE_NAME = `fiscure-v${CACHE_VERSION}`;
 const PRECACHE_URLS = [
   "./",
